@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CutiKu — Aplikasi Jadwal &amp; Pengajuan Cuti Tim</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- AUTH VIEW -->
+  <section id="auth-view" class="auth-view">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="brand-badge">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="m9 16 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Cuti Commsupp</h1>
+          <p>Sistem Jadwal &amp; Persetujuan Cuti</p>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Masuk</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Daftar Akun</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Kantor</label>
+            <input type="email" id="login-email" placeholder="nama@kantor.id" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Kata Sandi</label>
+            <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+          </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form hidden">
+          <div class="form-group">
+            <label for="reg-name">Nama Lengkap</label>
+            <input type="text" id="reg-name" placeholder="Contoh: Rina Kusuma" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email Kantor</label>
+            <input type="email" id="reg-email" placeholder="rina@kantor.id" required />
+          </div>
+          <div class="form-group">
+            <label for="reg-division">Divisi / Tim</label>
+            <input type="text" id="reg-division" placeholder="Contoh: Engineering, Produk, HR" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-role">Peran (Role)</label>
+              <select id="reg-role">
+                <option value="member">Member</option>
+                <option value="manager">Manager</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Kata Sandi</label>
+              <input type="password" id="reg-password" placeholder="Min. 6 karakter" minlength="6" required />
+            </div>
+          </div>
+          <p id="reg-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Buat Akun &amp; Masuk</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="app-view hidden">
+    <!-- Top Navbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-inline">
+          <div class="brand-badge small">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <span class="brand-name">CutiKu</span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navigasi Utama">
+          <button type="button" class="nav-btn active" data-nav="calendar">
+            Kalender &amp; Ajukan Cuti
+          </button>
+          <button type="button" class="nav-btn" data-nav="my-leaves">
+            Cuti Saya
+          </button>
+          <button type="button" class="nav-btn" data-nav="holidays">
+            Hari Libur
+          </button>
+          <button type="button" class="nav-btn hidden" id="nav-approvals" data-nav="approvals">
+            Persetujuan
+            <span id="pending-badge" class="badge-count hidden">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="user-pill">
+          <div id="user-avatar" class="avatar">BS</div>
+          <div class="user-meta">
+            <span id="user-name" class="user-name">Budi Santoso</span>
+            <span id="user-role-badge" class="role-badge manager">Manager</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="logout-btn" class="btn btn-outline btn-sm">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Bottom Navigation (visible on handphone) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
+      <button type="button" class="mobile-nav-btn active" data-nav="calendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        <span>Kalender</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" id="mobile-jump-form-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>Ajukan</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="my-leaves">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
+        <span>Cuti Saya</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="holidays">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+          <line x1="4" y1="22" x2="4" y2="15"></line>
+        </svg>
+        <span>Libur</span>
+      </button>
+      <button type="button" class="mobile-nav-btn hidden" id="mobile-nav-approvals" data-nav="approvals">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m9 12 2 2 4-4"></path>
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+        <span>Persetujuan</span>
+        <span id="mobile-pending-badge" class="mobile-badge-dot hidden">0</span>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- TAB 1: CALENDAR & LEAVE REQUEST -->
+      <section id="tab-calendar" class="tab-panel active">
+        <!-- Stats Strip -->
+        <div class="stats-grid" id="stats-grid"></div>
+
+        <div class="calendar-workspace">
+          <!-- Left: Interactive Team Calendar -->
+          <div class="card calendar-card">
+            <div class="calendar-toolbar">
+              <div class="cal-title-group">
+                <h2 id="cal-month-label">Desember 2026</h2>
+                <div class="cal-nav-btns">
+                  <button type="button" id="prev-month-btn" class="icon-btn" aria-label="Bulan sebelumnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="15 18 9 12 15 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" id="today-btn" class="btn btn-ghost btn-sm">Hari Ini</button>
+                  <button type="button" id="next-month-btn" class="icon-btn" aria-label="Bulan berikutnya">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="cal-filters">
+                <select id="filter-member" class="select-sm" aria-label="Filter anggota">
+                  <option value="all">Semua Anggota</option>
+                </select>
+                <select id="filter-status" class="select-sm" aria-label="Filter status">
+                  <option value="active">Disetujui &amp; Menunggu</option>
+                  <option value="approved">Hanya Disetujui</option>
+                  <option value="pending">Hanya Menunggu</option>
+                  <option value="all">Semua Status</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="cal-instruction">
+              <span>Tip: Klik tanggal di kalender untuk memilih tanggal mulai &amp; selesai cuti, sekaligus melihat
+                siapa saja yang cuti.</span>
+              <div class="cal-legend">
+                <span class="legend-item"><i class="dot approved"></i> Disetujui</span>
+                <span class="legend-item"><i class="dot pending"></i> Menunggu</span>
+                <span class="legend-item"><i class="dot holiday"></i> Tanggal Merah</span>
+                <span class="legend-item"><i class="dot selected"></i> Pilihan Anda</span>
+              </div>
+            </div>
+
+            <div class="calendar-weekdays">
+              <div>Min</div>
+              <div>Sen</div>
+              <div>Sel</div>
+              <div>Rab</div>
+              <div>Kam</div>
+              <div>Jum</div>
+              <div>Sab</div>
+            </div>
+
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+
+          <!-- Right: Day Inspector + Leave Request Form -->
+          <aside class="side-column">
+            <!-- Selected Date Availability Preview -->
+            <div class="card inspector-card">
+              <div class="card-header-compact">
+                <h3>Jadwal Tim di Tanggal Terpilih</h3>
+                <span id="inspector-date-label" class="muted-pill">Pilih tanggal</span>
+              </div>
+              <div id="inspector-list" class="inspector-list">
+                <p class="empty-hint">Klik tanggal pada kalender untuk melihat detail anggota yang sedang cuti atau
+                  menunggu persetujuan.</p>
+              </div>
+            </div>
+
+            <!-- Leave Submission Form (Available for both Member & Manager) -->
+            <div class="card form-card" id="leave-form-card">
+              <div class="card-header-compact">
+                <h3>Ajukan Cuti</h3>
+                <span id="quota-pill" class="quota-pill">Sisa: 12 hari</span>
+              </div>
+
+              <form id="leave-form" class="leave-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="leave-start">Tanggal Mulai</label>
+                    <input type="date" id="leave-start" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="leave-end">Tanggal Selesai</label>
+                    <input type="date" id="leave-end" required />
+                  </div>
+                </div>
+
+                <div id="duration-summary" class="duration-summary hidden"></div>
+
+                <!-- Live Conflict Warning -->
+                <div id="conflict-alert" class="conflict-alert hidden"></div>
+
+                <div class="form-group">
+                  <label for="leave-type">Jenis Cuti</label>
+                  <select id="leave-type" required>
+                    <option value="Cuti Tahunan">Cuti Tahunan</option>
+                    <option value="Cuti Sakit">Cuti Sakit</option>
+                    <option value="Izin Penting">Izin Penting</option>
+                    <option value="Cuti Khusus">Cuti Khusus</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="leave-reason">Alasan / Catatan</label>
+                  <textarea id="leave-reason" rows="3" placeholder="Tuliskan keperluan cuti Anda..."
+                    required></textarea>
+                </div>
+
+                <div class="form-actions">
+                  <button type="button" id="clear-dates-btn" class="btn btn-ghost">Reset Tanggal</button>
+                  <button type="submit" class="btn btn-primary">Kirim Pengajuan</button>
+                </div>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: MY LEAVES -->
+      <section id="tab-my-leaves" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Riwayat Pengajuan Cuti Saya</h2>
+              <p class="section-subtitle">Pantau status pengajuan cuti Anda dan catatan dari manager.</p>
+            </div>
+          </div>
+          <div id="my-leaves-list" class="leave-cards-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MANAGER APPROVALS -->
+      <section id="tab-approvals" class="tab-panel hidden">
+        <div class="card">
+          <div class="section-header">
+            <div>
+              <h2>Persetujuan Cuti (Khusus Manager)</h2>
+              <p class="section-subtitle">Tinjau pengajuan cuti tim, cek potensi bentrok jadwal, lalu setujui atau
+                tolak.</p>
+            </div>
+            <div class="approval-filter-tabs">
+              <button type="button" class="chip-btn active" data-approval-filter="pending">Menunggu</button>
+              <button type="button" class="chip-btn" data-approval-filter="processed">Sudah Diproses</button>
+              <button type="button" class="chip-btn" data-approval-filter="all">Semua</button>
+            </div>
+          </div>
+          <div id="approvals-list" class="leave-cards-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HARI LIBUR / TANGGAL MERAH -->
+      <section id="tab-holidays" class="tab-panel hidden">
+        <div class="holidays-workspace">
+          <div class="card" id="holiday-form-card">
+            <div class="card-header-compact">
+              <h3 id="holiday-form-title">Tambah Tanggal Merah</h3>
+              <span class="muted-pill">Khusus Manager</span>
+            </div>
+            <form id="holiday-form" class="leave-form">
+              <input type="hidden" id="holiday-edit-id" value="" />
+              <div class="form-group">
+                <label for="holiday-date">Tanggal</label>
+                <input type="date" id="holiday-date" required />
+              </div>
+              <div class="form-group">
+                <label for="holiday-name">Nama Hari Libur / Keterangan</label>
+                <input type="text" id="holiday-name" placeholder="Contoh: Hari Raya Idul Fitri" required />
+              </div>
+              <div class="form-actions">
+                <button type="button" id="holiday-cancel-edit-btn" class="btn btn-ghost hidden">Batal Edit</button>
+                <button type="submit" id="holiday-submit-btn" class="btn btn-primary btn-full">Simpan Tanggal
+                  Merah</button>
+              </div>
+            </form>
+
+            <div class="holiday-bulk-box">
+              <div class="demo-header">Tambah Banyak Sekaligus</div>
+              <button type="button" id="load-national-holidays-btn" class="btn btn-outline btn-full btn-sm">
+                Muat Libur Nasional 2026–2027
+              </button>
+              <div class="form-group" style="margin-top: 10px;">
+                <label for="holiday-bulk-input">Atau tempel daftar (format: YYYY-MM-DD, Nama)</label>
+                <textarea id="holiday-bulk-input" rows="3"
+                  placeholder="2027-03-31, Hari Raya Idul Fitri&#10;2027-05-01, Hari Buruh Internasional"></textarea>
+              </div>
+              <button type="button" id="holiday-bulk-btn" class="btn btn-primary btn-full btn-sm"
+                style="margin-top: 8px;">
+                Impor Daftar Libur
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <div>
+                <h2>Daftar Tanggal Merah &amp; Hari Libur</h2>
+                <p class="section-subtitle">Tanggal merah tidak dapat dipilih untuk pengajuan cuti dan otomatis tidak
+                  memotong kuota cuti.</p>
+              </div>
+            </div>
+            <div id="holidays-list" class="leave-cards-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- INFO POPUP MODAL (Tanggal Merah / Cuti Penuh / Sudah Ada Cuti) -->
+  <div id="info-modal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true"
+    aria-labelledby="info-modal-title">
+    <div class="modal-card info-modal-card">
+      <div class="info-modal-icon" id="info-modal-icon">!</div>
+      <h3 id="info-modal-title">Informasi</h3>
+      <p id="info-modal-message" class="info-modal-message"></p>
+      <div class="modal-actions center">
+        <button type="button" id="info-modal-ok-btn" class="btn btn-primary">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR APPROVE / REJECT NOTE -->
+  <div id="decision-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Konfirmasi Keputusan</h3>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <form id="decision-form">
+        <div class="form-group">
+          <label for="decision-note">Catatan Manager (opsional)</label>
+          <textarea id="decision-note" rows="3"
+            placeholder="Contoh: Disetujui, pastikan serah terima tugas ke Andi."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel-btn" class="btn btn-ghost">Batal</button>
+          <button type="submit" id="modal-confirm-btn" class="btn btn-primary">Konfirmasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
