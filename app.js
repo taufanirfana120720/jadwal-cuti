@@ -567,6 +567,13 @@ function renderCalendar() {
       statusFilter: state.filterStatus,
     });
 
+    const hasApproved = leaves.some((lv) => lv.status === 'approved');
+    const hasPending = leaves.some((lv) => lv.status === 'pending');
+    if (!isWeekend && !holiday) {
+      if (hasApproved) cell.classList.add('has-approved');
+      if (hasPending) cell.classList.add('has-pending');
+    }
+
     const header = document.createElement('div');
     header.className = 'cal-day-header';
     header.innerHTML = `<span class="cal-day-num">${cellDate.getDate()}</span>`;
@@ -589,7 +596,8 @@ function renderCalendar() {
       const pill = document.createElement('div');
       pill.className = `cal-pill ${lv.status}`;
       pill.title = `${owner.name} — ${lv.type} (${statusLabel(lv.status)})`;
-      pill.textContent = owner.name.split(' ')[0];
+      const prefix = lv.status === 'approved' ? '✓ ' : lv.status === 'pending' ? '⏳ ' : '✕ ';
+      pill.textContent = `${prefix}${owner.name.split(' ')[0]}`;
       eventsWrap.appendChild(pill);
     });
 
