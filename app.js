@@ -690,22 +690,22 @@ function renderStats() {
     <div class="stat-card">
       <span class="stat-label">Sisa Cuti</span>
       <span class="stat-value">${remaining} Hari</span>
-      <span class="stat-sub">${usedQuota} disetujui, ${pendingQuota} menunggu (dari ${ANNUAL_QUOTA})</span>
+      
     </div>
     <div class="stat-card">
       <span class="stat-label">Sedang Cuti Hari Ini</span>
       <span class="stat-value">${onLeaveToday} Orang</span>
-      <span class="stat-sub">${formatReadableDate(todayIso)}</span>
+      
     </div>
     <div class="stat-card">
       <span class="stat-label">Pengajuan</span>
       <span class="stat-value">${myPending} Pengajuan</span>
-      <span class="stat-sub">Status menunggu persetujuan</span>
+      
     </div>
     <div class="stat-card">
-      <span class="stat-label">Total Antrean Persetujuan Tim</span>
+      <span class="stat-label">Total Antrean</span>
       <span class="stat-value">${pendingAll} Pengajuan</span>
-      <span class="stat-sub">${state.currentUser.role === 'manager' ? 'Perlu tindakan Anda' : 'Menunggu review manager'}</span>
+      
     </div>
   `;
 }
@@ -1624,7 +1624,7 @@ function applyTheme(theme) {
 }
 
 function setupThemeToggle() {
-  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) === 'dark' ? 'dark' : 'light';
+  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) === 'light' ? 'light' : 'dark';
   applyTheme(savedTheme);
 
   const toggleBtn = document.getElementById('theme-toggle-btn');
