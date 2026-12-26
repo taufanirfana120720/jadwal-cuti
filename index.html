@@ -52,11 +52,11 @@
             <label for="login-password">Kata Sandi</label>
             <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
           </div>
-          <p id="login-error" class="form-error hidden"></p>
-          <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
           <div class="auth-helper-row">
             <button type="button" id="forgot-password-btn" class="link-btn">Lupa kata sandi?</button>
           </div>
+          <p id="login-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
         </form>
 
         <!-- Reset Password Form -->
@@ -80,7 +80,8 @@
             </div>
             <div class="form-group">
               <label for="reset-confirm-password">Konfirmasi Sandi</label>
-              <input type="password" id="reset-confirm-password" placeholder="Ulangi sandi baru" minlength="6" required />
+              <input type="password" id="reset-confirm-password" placeholder="Ulangi sandi baru" minlength="6"
+                required />
             </div>
           </div>
           <p id="reset-error" class="form-error hidden"></p>
@@ -174,40 +175,51 @@
             Keluar
           </button>
         </div>
-        <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Buka menu"
-          aria-expanded="false" aria-controls="mobile-menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
       </div>
     </header>
 
-    <!-- Mobile Hamburger Menu -->
-    <div id="mobile-menu-backdrop" class="mobile-menu-backdrop hidden"></div>
-    <nav id="mobile-menu" class="mobile-menu hidden" aria-label="Menu Mobile">
-      <button type="button" class="mobile-drawer-btn active" data-nav="calendar">
+    <!-- Mobile Bottom Navigation (visible on handphone) -->
+    <nav class="mobile-bottom-nav" aria-label="Navigasi Mobile">
+      <button type="button" class="mobile-nav-btn active" data-nav="calendar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
         <span>Kalender</span>
       </button>
-      <button type="button" class="mobile-drawer-btn" data-nav="my-leaves">
+      <button type="button" class="mobile-nav-btn" id="mobile-jump-form-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+        </svg>
+        <span>Ajukan</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-nav="my-leaves">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+        </svg>
         <span>Cuti Saya</span>
       </button>
-      <button type="button" class="mobile-drawer-btn" data-nav="holidays">
-        <span>Hari Libur</span>
+      <button type="button" class="mobile-nav-btn" data-nav="holidays">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+          <line x1="4" y1="22" x2="4" y2="15"></line>
+        </svg>
+        <span>Libur</span>
       </button>
-      <button type="button" class="mobile-drawer-btn hidden" id="mobile-drawer-approvals" data-nav="approvals">
+      <button type="button" class="mobile-nav-btn hidden" id="mobile-nav-approvals" data-nav="approvals">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m9 12 2 2 4-4"></path>
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
         <span>Persetujuan</span>
-        <span id="mobile-drawer-pending-badge" class="badge-count hidden">0</span>
-      </button>
-      <div class="mobile-menu-divider"></div>
-      <button type="button" class="mobile-drawer-btn" id="mobile-change-password-btn">
-        <span>Ubah Sandi</span>
-      </button>
-      <button type="button" class="mobile-drawer-btn danger" id="mobile-logout-btn">
-        <span>Keluar</span>
+        <span id="mobile-pending-badge" class="mobile-badge-dot hidden">0</span>
       </button>
     </nav>
 
@@ -461,7 +473,8 @@
         </div>
         <div class="form-group">
           <label for="confirm-new-password">Konfirmasi Kata Sandi Baru</label>
-          <input type="password" id="confirm-new-password" placeholder="Ulangi kata sandi baru" minlength="6" required />
+          <input type="password" id="confirm-new-password" placeholder="Ulangi kata sandi baru" minlength="6"
+            required />
         </div>
         <p id="change-password-error" class="form-error hidden"></p>
         <div class="modal-actions">
