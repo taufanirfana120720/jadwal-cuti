@@ -420,8 +420,27 @@ function setupAuthListeners() {
     showToast('Akun berhasil dibuat & disimpan ke Supabase!', 'success');
   });
 
-  // Logout
+  // Logout & Mobile Menu
+  const mainNav = document.getElementById('main-nav');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+
+  const closeMobileMenu = () => {
+    mainNav?.classList.remove('open');
+    mobileMenuBackdrop?.classList.add('hidden');
+    mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+  };
+
+  mobileMenuBtn?.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    mobileMenuBackdrop?.classList.toggle('hidden', !isOpen);
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  mobileMenuBackdrop?.addEventListener('click', closeMobileMenu);
+
   document.getElementById('logout-btn').addEventListener('click', () => {
+    closeMobileMenu();
     state.currentUser = null;
     saveSession(null);
     document.getElementById('app-view').classList.add('hidden');
@@ -437,6 +456,7 @@ function setupAuthListeners() {
   };
 
   document.getElementById('change-password-btn').addEventListener('click', () => {
+    closeMobileMenu();
     document.getElementById('change-password-form').reset();
     document.getElementById('change-password-error').classList.add('hidden');
     passwordModal.classList.remove('hidden');
@@ -968,18 +988,16 @@ function renderMyLeaves() {
               <span class="muted-pill">${escapeHtml(lv.type)}</span>
             </div>
             <p class="leave-item-reason">${escapeHtml(lv.reason)}</p>
-            ${
-              lv.managerNote
-                ? `<div class="leave-item-note"><strong>Catatan Manager (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
-                : ''
-            }
+            ${lv.managerNote
+          ? `<div class="leave-item-note"><strong>Catatan Manager (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
+          : ''
+        }
           </div>
           <div class="leave-item-actions">
-            ${
-              lv.status === 'pending'
-                ? `<button type="button" class="btn btn-outline btn-sm" data-cancel-leave="${lv.id}">Batalkan</button>`
-                : ''
-            }
+            ${lv.status === 'pending'
+          ? `<button type="button" class="btn btn-outline btn-sm" data-cancel-leave="${lv.id}">Batalkan</button>`
+          : ''
+        }
           </div>
         </div>
       `;
@@ -1039,26 +1057,23 @@ function renderApprovals() {
               ${formatReadableDate(lv.startDate)} — ${formatReadableDate(lv.endDate)} (${workDays} hari kerja) &bull; ${escapeHtml(lv.type)}
             </div>
             <p class="leave-item-reason">${escapeHtml(lv.reason)}</p>
-            ${
-              overlaps.length > 0
-                ? `<div class="conflict-alert"><strong>Bentrok Jadwal:</strong> ${overlaps.map((o) => escapeHtml(getUserById(o.userId).name)).join(', ')} juga cuti di rentang tanggal ini.</div>`
-                : ''
-            }
-            ${
-              lv.managerNote
-                ? `<div class="leave-item-note"><strong>Catatan (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
-                : ''
-            }
+            ${overlaps.length > 0
+          ? `<div class="conflict-alert"><strong>Bentrok Jadwal:</strong> ${overlaps.map((o) => escapeHtml(getUserById(o.userId).name)).join(', ')} juga cuti di rentang tanggal ini.</div>`
+          : ''
+        }
+            ${lv.managerNote
+          ? `<div class="leave-item-note"><strong>Catatan (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
+          : ''
+        }
           </div>
           <div class="leave-item-actions">
-            ${
-              lv.status === 'pending'
-                ? `
+            ${lv.status === 'pending'
+          ? `
                   <button type="button" class="btn btn-success btn-sm" data-decision="approved" data-leave-id="${lv.id}">Setujui</button>
                   <button type="button" class="btn btn-danger btn-sm" data-decision="rejected" data-leave-id="${lv.id}">Tolak</button>
                 `
-                : ''
-            }
+          : ''
+        }
           </div>
         </div>
       `;
@@ -1103,22 +1118,15 @@ function closeDecisionModal() {
 // Event Listeners Setup
 // ==========================================
 function setupAppListeners() {
-  // Navigation tabs (desktop + mobile)
-  document.querySelectorAll('.nav-btn, .mobile-nav-btn[data-nav]').forEach((btn) => {
+  // Navigation tabs (sidebar + hamburger menu)
+  document.querySelectorAll('.nav-btn[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
       switchTab(btn.dataset.nav);
+      document.getElementById('main-nav')?.classList.remove('open');
+      document.getElementById('mobile-menu-backdrop')?.classList.add('hidden');
+      document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
     });
   });
-
-  const mobileJumpBtn = document.getElementById('mobile-jump-form-btn');
-  if (mobileJumpBtn) {
-    mobileJumpBtn.addEventListener('click', () => {
-      switchTab('calendar');
-      setTimeout(() => {
-        document.getElementById('leave-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    });
-  }
 
   // Calendar navigation
   document.getElementById('prev-month-btn').addEventListener('click', () => {
@@ -1541,14 +1549,13 @@ function renderHolidays() {
           <p class="leave-item-reason">${escapeHtml(h.name)}</p>
         </div>
         <div class="leave-item-actions">
-          ${
-            isManager
-              ? `
+          ${isManager
+          ? `
                 <button type="button" class="btn btn-outline btn-sm" data-edit-holiday="${h.id}">Edit</button>
                 <button type="button" class="btn btn-outline btn-sm" data-delete-holiday="${h.id}">Hapus</button>
               `
-              : ''
-          }
+          : ''
+        }
         </div>
       </div>
     `
@@ -2084,18 +2091,16 @@ function renderMyLeaves() {
               <span class="muted-pill">${escapeHtml(lv.type)}</span>
             </div>
             <p class="leave-item-reason">${escapeHtml(lv.reason)}</p>
-            ${
-              lv.managerNote
-                ? `<div class="leave-item-note"><strong>Catatan Manager (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
-                : ''
-            }
+            ${lv.managerNote
+          ? `<div class="leave-item-note"><strong>Catatan Manager (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
+          : ''
+        }
           </div>
           <div class="leave-item-actions">
-            ${
-              lv.status === 'pending'
-                ? `<button type="button" class="btn btn-outline btn-sm" data-cancel-leave="${lv.id}">Batalkan</button>`
-                : ''
-            }
+            ${lv.status === 'pending'
+          ? `<button type="button" class="btn btn-outline btn-sm" data-cancel-leave="${lv.id}">Batalkan</button>`
+          : ''
+        }
           </div>
         </div>
       `;
@@ -2155,26 +2160,23 @@ function renderApprovals() {
               ${formatReadableDate(lv.startDate)} — ${formatReadableDate(lv.endDate)} (${workDays} hari kerja) &bull; ${escapeHtml(lv.type)}
             </div>
             <p class="leave-item-reason">${escapeHtml(lv.reason)}</p>
-            ${
-              overlaps.length > 0
-                ? `<div class="conflict-alert"><strong>Bentrok Jadwal:</strong> ${overlaps.map((o) => escapeHtml(getUserById(o.userId).name)).join(', ')} juga cuti di rentang tanggal ini.</div>`
-                : ''
-            }
-            ${
-              lv.managerNote
-                ? `<div class="leave-item-note"><strong>Catatan (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
-                : ''
-            }
+            ${overlaps.length > 0
+          ? `<div class="conflict-alert"><strong>Bentrok Jadwal:</strong> ${overlaps.map((o) => escapeHtml(getUserById(o.userId).name)).join(', ')} juga cuti di rentang tanggal ini.</div>`
+          : ''
+        }
+            ${lv.managerNote
+          ? `<div class="leave-item-note"><strong>Catatan (${escapeHtml(lv.reviewedBy || 'Manager')}):</strong> ${escapeHtml(lv.managerNote)}</div>`
+          : ''
+        }
           </div>
           <div class="leave-item-actions">
-            ${
-              lv.status === 'pending'
-                ? `
+            ${lv.status === 'pending'
+          ? `
                   <button type="button" class="btn btn-success btn-sm" data-decision="approved" data-leave-id="${lv.id}">Setujui</button>
                   <button type="button" class="btn btn-danger btn-sm" data-decision="rejected" data-leave-id="${lv.id}">Tolak</button>
                 `
-                : ''
-            }
+          : ''
+        }
           </div>
         </div>
       `;
@@ -2219,22 +2221,15 @@ function closeDecisionModal() {
 // Event Listeners Setup
 // ==========================================
 function setupAppListeners() {
-  // Navigation tabs (desktop + mobile)
-  document.querySelectorAll('.nav-btn, .mobile-nav-btn[data-nav]').forEach((btn) => {
+  // Navigation tabs (sidebar + hamburger menu)
+  document.querySelectorAll('.nav-btn[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
       switchTab(btn.dataset.nav);
+      document.getElementById('main-nav')?.classList.remove('open');
+      document.getElementById('mobile-menu-backdrop')?.classList.add('hidden');
+      document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
     });
   });
-
-  const mobileJumpBtn = document.getElementById('mobile-jump-form-btn');
-  if (mobileJumpBtn) {
-    mobileJumpBtn.addEventListener('click', () => {
-      switchTab('calendar');
-      setTimeout(() => {
-        document.getElementById('leave-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    });
-  }
 
   // Calendar navigation
   document.getElementById('prev-month-btn').addEventListener('click', () => {
@@ -2657,14 +2652,13 @@ function renderHolidays() {
           <p class="leave-item-reason">${escapeHtml(h.name)}</p>
         </div>
         <div class="leave-item-actions">
-          ${
-            isManager
-              ? `
+          ${isManager
+          ? `
                 <button type="button" class="btn btn-outline btn-sm" data-edit-holiday="${h.id}">Edit</button>
                 <button type="button" class="btn btn-outline btn-sm" data-delete-holiday="${h.id}">Hapus</button>
               `
-              : ''
-          }
+          : ''
+        }
         </div>
       </div>
     `
