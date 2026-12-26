@@ -32,7 +32,7 @@
         </div>
         <div>
           <h1>Cuti Commsupp</h1>
-          <p>Sistem Jadwal &amp; Persetujuan Cuti</p>
+          <p>Jadwal Persetujuan Cuti</p>
         </div>
       </div>
 
@@ -52,8 +52,40 @@
             <label for="login-password">Kata Sandi</label>
             <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
           </div>
+          <div class="auth-helper-row">
+            <button type="button" id="forgot-password-btn" class="link-btn">Lupa kata sandi?</button>
+          </div>
           <p id="login-error" class="form-error hidden"></p>
           <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
+        </form>
+
+        <!-- Reset Password Form -->
+        <form id="reset-password-form" class="auth-form hidden">
+          <div class="reset-intro">
+            <h3>Reset Kata Sandi</h3>
+            <p>Masukkan email kantor dan nama lengkap yang terdaftar untuk mengatur ulang kata sandi Anda.</p>
+          </div>
+          <div class="form-group">
+            <label for="reset-email">Email Kantor</label>
+            <input type="email" id="reset-email" placeholder="nama@kantor.id" required />
+          </div>
+          <div class="form-group">
+            <label for="reset-name">Nama Lengkap</label>
+            <input type="text" id="reset-name" placeholder="Sesuai nama saat mendaftar" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reset-new-password">Kata Sandi Baru</label>
+              <input type="password" id="reset-new-password" placeholder="Min. 6 karakter" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label for="reset-confirm-password">Konfirmasi Sandi</label>
+              <input type="password" id="reset-confirm-password" placeholder="Ulangi sandi baru" minlength="6" required />
+            </div>
+          </div>
+          <p id="reset-error" class="form-error hidden"></p>
+          <button type="submit" class="btn btn-primary btn-full">Simpan Kata Sandi Baru</button>
+          <button type="button" id="back-to-login-btn" class="btn btn-ghost btn-full">Kembali ke Masuk</button>
         </form>
 
         <!-- Register Form -->
@@ -106,7 +138,7 @@
               <line x1="3" y1="10" x2="21" y2="10"></line>
             </svg>
           </div>
-          <span class="brand-name">CutiKu</span>
+          <span class="brand-name">Cuti Commsupp</span>
         </div>
 
         <nav class="main-nav" aria-label="Navigasi Utama">
@@ -135,6 +167,9 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <button type="button" id="change-password-btn" class="btn btn-ghost btn-sm">
+            Ubah Sandi
+          </button>
           <button type="button" id="logout-btn" class="btn btn-outline btn-sm">
             Keluar
           </button>
@@ -415,6 +450,36 @@
       <div class="modal-actions center">
         <button type="button" id="info-modal-ok-btn" class="btn btn-primary">Mengerti</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR CHANGE PASSWORD -->
+  <div id="password-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"
+    aria-labelledby="password-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="password-modal-title">Ubah Kata Sandi</h3>
+        <button type="button" id="password-modal-close-btn" class="icon-btn" aria-label="Tutup">&times;</button>
+      </div>
+      <form id="change-password-form" class="auth-form">
+        <div class="form-group">
+          <label for="current-password">Kata Sandi Saat Ini</label>
+          <input type="password" id="current-password" placeholder="Masukkan kata sandi saat ini" required />
+        </div>
+        <div class="form-group">
+          <label for="new-password">Kata Sandi Baru</label>
+          <input type="password" id="new-password" placeholder="Min. 6 karakter" minlength="6" required />
+        </div>
+        <div class="form-group">
+          <label for="confirm-new-password">Konfirmasi Kata Sandi Baru</label>
+          <input type="password" id="confirm-new-password" placeholder="Ulangi kata sandi baru" minlength="6" required />
+        </div>
+        <p id="change-password-error" class="form-error hidden"></p>
+        <div class="modal-actions">
+          <button type="button" id="password-modal-cancel-btn" class="btn btn-ghost">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Kata Sandi</button>
+        </div>
+      </form>
     </div>
   </div>
 
