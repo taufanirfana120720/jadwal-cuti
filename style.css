@@ -644,7 +644,7 @@ body {
 .main-container {
   margin-left: 240px;
   max-width: calc(100% - 240px);
-  padding: 24px;
+  padding: 20px 24px;
 }
 
 .card {
@@ -659,7 +659,7 @@ body {
 /* Stats Strip */
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -725,7 +725,7 @@ body {
 /* Calendar Workspace */
 .calendar-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
+  grid-template-columns: minmax(0, 1fr) 360px;
   gap: 20px;
   align-items: start;
 }
@@ -1489,37 +1489,6 @@ body {
   .topbar-right {
     width: auto;
     gap: 8px;
-  }
-    font-family: inherit;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    padding: 6px 4px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    position: relative;
-  }
-
-  .mobile-nav-btn.active {
-    color: var(--primary);
-    background: var(--primary-soft);
-  }
-
-  .mobile-badge-dot {
-    position: absolute;
-    top: 3px;
-    right: 22%;
-    background: var(--danger);
-    color: #fff;
-    font-size: 0.625rem;
-    font-weight: 700;
-    min-width: 16px;
-    height: 16px;
-    padding: 0 4px;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
 
   .main-container {
