@@ -687,7 +687,7 @@ function renderStats() {
   const grid = document.getElementById('stats-grid');
   grid.innerHTML = `
     <div class="stat-card">
-      <span class="stat-label">Sisa Cuti Tahunan Anda</span>
+      <span class="stat-label">Sisa Cuti</span>
       <span class="stat-value">${remaining} Hari</span>
       <span class="stat-sub">${usedQuota} disetujui, ${pendingQuota} menunggu (dari ${ANNUAL_QUOTA})</span>
     </div>
@@ -697,7 +697,7 @@ function renderStats() {
       <span class="stat-sub">${formatReadableDate(todayIso)}</span>
     </div>
     <div class="stat-card">
-      <span class="stat-label">Pengajuan Anda Menunggu</span>
+      <span class="stat-label">Pengajuan</span>
       <span class="stat-value">${myPending} Pengajuan</span>
       <span class="stat-sub">Status menunggu persetujuan</span>
     </div>
