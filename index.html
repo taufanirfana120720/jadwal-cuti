@@ -144,13 +144,6 @@
       </div>
 
       <div class="topbar-right">
-        <div class="user-pill">
-          <div id="user-avatar" class="avatar">BS</div>
-          <div class="user-meta">
-            <span id="user-name" class="user-name">Budi Santoso</span>
-            <span id="user-role-badge" class="role-badge manager">Manager</span>
-          </div>
-        </div>
         <button type="button" id="mobile-menu-btn" class="icon-btn mobile-menu-btn" aria-label="Buka menu"
           aria-expanded="false" aria-controls="main-nav">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
@@ -166,7 +159,16 @@
     <!-- Sidebar / Hamburger Navigation -->
     <div id="mobile-menu-backdrop" class="mobile-menu-backdrop hidden"></div>
     <nav id="main-nav" class="main-nav" aria-label="Navigasi Utama">
-      <div class="nav-links">
+      <div class="nav-top">
+        <div class="user-pill">
+          <div id="user-avatar" class="avatar">BS</div>
+          <div class="user-meta">
+            <span id="user-name" class="user-name">Budi Santoso</span>
+            <span id="user-role-badge" class="role-badge manager">Manager</span>
+          </div>
+        </div>
+
+        <div class="nav-links">
         <button type="button" class="nav-btn active" data-nav="calendar">
           Kalender &amp; Ajukan Cuti
         </button>
@@ -176,10 +178,11 @@
         <button type="button" class="nav-btn" data-nav="holidays">
           Hari Libur
         </button>
-        <button type="button" class="nav-btn hidden" id="nav-approvals" data-nav="approvals">
-          Persetujuan
-          <span id="pending-badge" class="badge-count hidden">0</span>
-        </button>
+          <button type="button" class="nav-btn hidden" id="nav-approvals" data-nav="approvals">
+            Persetujuan
+            <span id="pending-badge" class="badge-count hidden">0</span>
+          </button>
+        </div>
       </div>
 
       <div class="nav-bottom-actions">

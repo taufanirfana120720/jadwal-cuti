@@ -431,7 +431,8 @@ function setupAuthListeners() {
     mobileMenuBtn?.setAttribute('aria-expanded', 'false');
   };
 
-  mobileMenuBtn?.addEventListener('click', () => {
+  mobileMenuBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const isOpen = mainNav.classList.toggle('open');
     mobileMenuBackdrop?.classList.toggle('hidden', !isOpen);
     mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));

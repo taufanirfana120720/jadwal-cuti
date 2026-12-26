@@ -482,6 +482,24 @@ body {
   overflow-y: auto;
 }
 
+.main-nav .user-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.main-nav .user-name {
+  color: #ffffff;
+}
+
+.main-nav .role-badge.manager,
+.main-nav .role-badge.member {
+  color: #c7d2fe;
+}
+
 .nav-links {
   display: flex;
   flex-direction: column;
@@ -624,8 +642,8 @@ body {
 
 /* Main Container */
 .main-container {
-  max-width: 1380px;
-  margin: 0 auto;
+  margin-left: 240px;
+  max-width: calc(100% - 240px);
   padding: 24px;
 }
 
@@ -1395,6 +1413,8 @@ body {
 @media (max-width: 1099px) {
   .mobile-menu-btn {
     display: inline-flex;
+    position: relative;
+    z-index: 35;
   }
 
   .mobile-menu-backdrop {
@@ -1402,7 +1422,7 @@ body {
     position: fixed;
     inset: 0;
     background: rgba(15, 23, 42, 0.4);
-    z-index: 27;
+    z-index: 40;
   }
 
   .main-nav {
@@ -1416,11 +1436,11 @@ body {
     border-radius: var(--radius-md);
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: var(--shadow-md);
-    z-index: 29;
+    z-index: 45;
   }
 
   .main-nav.open {
-    display: flex;
+    display: flex !important;
   }
 
   .calendar-workspace,
@@ -1439,6 +1459,8 @@ body {
   }
 
   .main-container {
+    margin-left: 0;
+    max-width: 100%;
     padding: 18px;
   }
 
@@ -1467,14 +1489,6 @@ body {
   .topbar-right {
     width: auto;
     gap: 8px;
-  }
-
-  .user-meta {
-    display: none;
-  }
-
-  .user-pill {
-    padding: 2px;
   }
     font-family: inherit;
     font-size: 0.6875rem;
@@ -1689,12 +1703,3 @@ body {
   }
 }
 
-/* ==========================================
-   DESKTOP SIDEBAR LAYOUT (>= 1100px)
-   ========================================== */
-@media (min-width: 1100px) {
-  .main-container {
-    margin-left: 240px;
-    max-width: calc(100% - 240px);
-  }
-}
