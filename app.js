@@ -411,25 +411,58 @@ function setupAuthListeners() {
   });
 
   // Logout
-  document.getElementById('logout-btn').addEventListener('click', () => {
+  const performLogout = () => {
     state.currentUser = null;
     saveSession(null);
     document.getElementById('app-view').classList.add('hidden');
     document.getElementById('auth-view').classList.remove('hidden');
-  });
+  };
+
+  document.getElementById('logout-btn').addEventListener('click', performLogout);
 
   // Change Password modal (logged-in user)
   const passwordModal = document.getElementById('password-modal');
+  const openPasswordModal = () => {
+    document.getElementById('change-password-form').reset();
+    document.getElementById('change-password-error').classList.add('hidden');
+    passwordModal.classList.remove('hidden');
+  };
   const closePasswordModal = () => {
     passwordModal.classList.add('hidden');
     document.getElementById('change-password-form').reset();
     document.getElementById('change-password-error').classList.add('hidden');
   };
 
-  document.getElementById('change-password-btn').addEventListener('click', () => {
-    document.getElementById('change-password-form').reset();
-    document.getElementById('change-password-error').classList.add('hidden');
-    passwordModal.classList.remove('hidden');
+  document.getElementById('change-password-btn').addEventListener('click', openPasswordModal);
+
+  // Mobile hamburger menu actions
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+  const closeMobileMenu = () => {
+    mobileMenu.classList.add('hidden');
+    mobileMenuBackdrop.classList.add('hidden');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  mobileMenuBtn.addEventListener('click', () => {
+    const isHidden = mobileMenu.classList.contains('hidden');
+    mobileMenu.classList.toggle('hidden', !isHidden);
+    mobileMenuBackdrop.classList.toggle('hidden', !isHidden);
+    mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+  });
+
+  mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
+
+  document.getElementById('mobile-change-password-btn').addEventListener('click', () => {
+    closeMobileMenu();
+    openPasswordModal();
+  });
+
+  document.getElementById('mobile-logout-btn').addEventListener('click', () => {
+    closeMobileMenu();
+    performLogout();
   });
 
   document.getElementById('password-modal-close-btn').addEventListener('click', closePasswordModal);
@@ -575,20 +608,20 @@ function renderApp() {
 
   // Show/hide Manager approval tab (desktop + mobile)
   const navApprovals = document.getElementById('nav-approvals');
-  const mobileNavApprovals = document.getElementById('mobile-nav-approvals');
+  const mobileDrawerApprovals = document.getElementById('mobile-drawer-approvals');
   navApprovals.classList.toggle('hidden', user.role !== 'manager');
-  if (mobileNavApprovals) {
-    mobileNavApprovals.classList.toggle('hidden', user.role !== 'manager');
+  if (mobileDrawerApprovals) {
+    mobileDrawerApprovals.classList.toggle('hidden', user.role !== 'manager');
   }
 
   const pendingCount = state.leaves.filter((l) => l.status === 'pending').length;
   const badge = document.getElementById('pending-badge');
-  const mobileBadge = document.getElementById('mobile-pending-badge');
+  const mobileDrawerBadge = document.getElementById('mobile-drawer-pending-badge');
   badge.textContent = pendingCount;
   badge.classList.toggle('hidden', pendingCount === 0);
-  if (mobileBadge) {
-    mobileBadge.textContent = pendingCount;
-    mobileBadge.classList.toggle('hidden', pendingCount === 0);
+  if (mobileDrawerBadge) {
+    mobileDrawerBadge.textContent = pendingCount;
+    mobileDrawerBadge.classList.toggle('hidden', pendingCount === 0);
   }
 
   // If current user is member and was on approvals tab, switch back
@@ -614,7 +647,7 @@ function switchTab(tabName) {
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.nav === tabName);
   });
-  document.querySelectorAll('.mobile-nav-btn[data-nav]').forEach((btn) => {
+  document.querySelectorAll('.mobile-drawer-btn[data-nav]').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.nav === tabName);
   });
   document.getElementById('tab-calendar').classList.toggle('hidden', tabName !== 'calendar');
@@ -1103,22 +1136,15 @@ function closeDecisionModal() {
 // Event Listeners Setup
 // ==========================================
 function setupAppListeners() {
-  // Navigation tabs (desktop + mobile)
-  document.querySelectorAll('.nav-btn, .mobile-nav-btn[data-nav]').forEach((btn) => {
+  // Navigation tabs (desktop + mobile hamburger menu)
+  document.querySelectorAll('.nav-btn, .mobile-drawer-btn[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
       switchTab(btn.dataset.nav);
+      document.getElementById('mobile-menu')?.classList.add('hidden');
+      document.getElementById('mobile-menu-backdrop')?.classList.add('hidden');
+      document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
     });
   });
-
-  const mobileJumpBtn = document.getElementById('mobile-jump-form-btn');
-  if (mobileJumpBtn) {
-    mobileJumpBtn.addEventListener('click', () => {
-      switchTab('calendar');
-      setTimeout(() => {
-        document.getElementById('leave-form-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 60);
-    });
-  }
 
   // Calendar navigation
   document.getElementById('prev-month-btn').addEventListener('click', () => {
