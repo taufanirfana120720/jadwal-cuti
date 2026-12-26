@@ -11,6 +11,7 @@ const STORAGE_KEYS = {
   LEAVES: 'cutiku_leaves_v1',
   HOLIDAYS: 'cutiku_holidays_v1',
   SESSION: 'cutiku_session_v1',
+  THEME: 'cutiku_theme_v1',
 };
 
 const ANNUAL_QUOTA = 12;
@@ -1602,9 +1603,44 @@ function renderHolidays() {
 }
 
 // ==========================================
+// Theme (Dark / Light Mode)
+// ==========================================
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+  }
+
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-pressed', String(isDark));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'
+    );
+  }
+}
+
+function setupThemeToggle() {
+  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) === 'dark' ? 'dark' : 'light';
+  applyTheme(savedTheme);
+
+  const toggleBtn = document.getElementById('theme-toggle-btn');
+  toggleBtn?.addEventListener('click', () => {
+    const isCurrentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const nextTheme = isCurrentlyDark ? 'light' : 'dark';
+    localStorage.setItem(STORAGE_KEYS.THEME, nextTheme);
+    applyTheme(nextTheme);
+  });
+}
+
+// ==========================================
 // Bootstrap
 // ==========================================
 document.addEventListener('DOMContentLoaded', async () => {
+  setupThemeToggle();
   await loadState();
   setupAuthListeners();
   setupAppListeners();
