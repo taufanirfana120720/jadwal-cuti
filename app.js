@@ -659,6 +659,7 @@ function switchTab(tabName) {
 
 function populateMemberFilter() {
   const select = document.getElementById('filter-member');
+  if (!select) return;
   const current = state.filterMember;
   select.innerHTML = '<option value="all">Semua Anggota</option>';
   state.users.forEach((u) => {
@@ -1150,7 +1151,7 @@ function setupAppListeners() {
     renderCalendar();
   });
 
-  document.getElementById('today-btn').addEventListener('click', () => {
+  document.getElementById('today-btn')?.addEventListener('click', () => {
     const now = new Date();
     state.viewYear = now.getFullYear();
     state.viewMonth = now.getMonth();
@@ -1160,7 +1161,7 @@ function setupAppListeners() {
   });
 
   // Filters
-  document.getElementById('filter-member').addEventListener('change', (e) => {
+  document.getElementById('filter-member')?.addEventListener('change', (e) => {
     state.filterMember = e.target.value;
     renderCalendar();
   });

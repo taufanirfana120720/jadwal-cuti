@@ -748,13 +748,14 @@ body {
 .cal-title-group h2 {
   font-size: 1.25rem;
   font-weight: 800;
-  min-width: 165px;
+  min-width: 155px;
+  text-align: center;
 }
 
 .cal-nav-btns {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cal-filters {
