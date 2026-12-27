@@ -698,12 +698,12 @@ function renderStats() {
       
     </div>
     <div class="stat-card">
-      <span class="stat-label">Pengajuan</span>
+      <span class="stat-label">Pengajuan Anda</span>
       <span class="stat-value">${myPending} Pengajuan</span>
       
     </div>
     <div class="stat-card">
-      <span class="stat-label">Total Antrean</span>
+      <span class="stat-label">Total Antrean Tim</span>
       <span class="stat-value">${pendingAll} Pengajuan</span>
       
     </div>
