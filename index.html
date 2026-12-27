@@ -59,7 +59,9 @@
           </div>
           <div class="form-group">
             <label for="login-password">Kata Sandi</label>
-            <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+            <div class="password-field">
+              <input type="password" id="login-password" placeholder="Masukkan kata sandi" required />
+            </div>
           </div>
           <p id="login-error" class="form-error hidden"></p>
           <button type="submit" class="btn btn-primary btn-full">Masuk ke Dashboard</button>
@@ -85,12 +87,16 @@
           <div class="form-row">
             <div class="form-group">
               <label for="reset-new-password">Kata Sandi Baru</label>
-              <input type="password" id="reset-new-password" placeholder="Min. 6 karakter" minlength="6" required />
+              <div class="password-field">
+                <input type="password" id="reset-new-password" placeholder="Min. 6 karakter" minlength="6" required />
+              </div>
             </div>
             <div class="form-group">
               <label for="reset-confirm-password">Konfirmasi Sandi</label>
-              <input type="password" id="reset-confirm-password" placeholder="Ulangi sandi baru" minlength="6"
-                required />
+              <div class="password-field">
+                <input type="password" id="reset-confirm-password" placeholder="Ulangi sandi baru" minlength="6"
+                  required />
+              </div>
             </div>
           </div>
           <p id="reset-error" class="form-error hidden"></p>
@@ -122,7 +128,9 @@
             </div>
             <div class="form-group">
               <label for="reg-password">Kata Sandi</label>
-              <input type="password" id="reg-password" placeholder="Min. 6 karakter" minlength="6" required />
+              <div class="password-field">
+                <input type="password" id="reg-password" placeholder="Min. 6 karakter" minlength="6" required />
+              </div>
             </div>
           </div>
           <p id="reg-error" class="form-error hidden"></p>
@@ -466,16 +474,22 @@
       <form id="change-password-form" class="auth-form">
         <div class="form-group">
           <label for="current-password">Kata Sandi Saat Ini</label>
-          <input type="password" id="current-password" placeholder="Masukkan kata sandi saat ini" required />
+          <div class="password-field">
+            <input type="password" id="current-password" placeholder="Masukkan kata sandi saat ini" required />
+          </div>
         </div>
         <div class="form-group">
           <label for="new-password">Kata Sandi Baru</label>
-          <input type="password" id="new-password" placeholder="Min. 6 karakter" minlength="6" required />
+          <div class="password-field">
+            <input type="password" id="new-password" placeholder="Min. 6 karakter" minlength="6" required />
+          </div>
         </div>
         <div class="form-group">
           <label for="confirm-new-password">Konfirmasi Kata Sandi Baru</label>
-          <input type="password" id="confirm-new-password" placeholder="Ulangi kata sandi baru" minlength="6"
-            required />
+          <div class="password-field">
+            <input type="password" id="confirm-new-password" placeholder="Ulangi kata sandi baru" minlength="6"
+              required />
+          </div>
         </div>
         <p id="change-password-error" class="form-error hidden"></p>
         <div class="modal-actions">
