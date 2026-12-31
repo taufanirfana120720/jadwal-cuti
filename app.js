@@ -685,9 +685,10 @@ function renderStats() {
   const todayIso = toISODate(new Date());
   const onLeaveToday = getLeavesOnDate(todayIso, { statusFilter: 'approved' }).length;
   const pendingAll = state.leaves.filter((l) => l.status === 'pending').length;
-  const usedQuota = getUsedQuotaDays(state.currentUser.id);
-  const pendingQuota = getPendingQuotaDays(state.currentUser.id);
-  const remaining = getRemainingAnnualQuota(state.currentUser.id);
+  const targetYear = state.viewYear;
+  const usedQuota = getUsedQuotaDays(state.currentUser.id, targetYear);
+  const pendingQuota = getPendingQuotaDays(state.currentUser.id, targetYear);
+  const remaining = getRemainingAnnualQuota(state.currentUser.id, targetYear);
   const myPending = state.leaves.filter(
     (l) => l.userId === state.currentUser.id && l.status === 'pending'
   ).length;
@@ -1084,7 +1085,9 @@ function renderApprovals() {
                   <button type="button" class="btn btn-success btn-sm" data-decision="approved" data-leave-id="${lv.id}">Setujui</button>
                   <button type="button" class="btn btn-danger btn-sm" data-decision="rejected" data-leave-id="${lv.id}">Tolak</button>
                 `
-          : ''
+          : lv.status === 'approved'
+            ? `<button type="button" class="btn btn-outline btn-sm" data-decision="approved" data-leave-id="${lv.id}">Ubah Tanggal</button>`
+            : ''
         }
           </div>
         </div>
@@ -1193,6 +1196,7 @@ function setupAppListeners() {
     } else {
       state.viewMonth--;
     }
+    renderStats();
     renderCalendar();
   });
 
@@ -1203,6 +1207,7 @@ function setupAppListeners() {
     } else {
       state.viewMonth++;
     }
+    renderStats();
     renderCalendar();
   });
 
@@ -1211,6 +1216,7 @@ function setupAppListeners() {
     state.viewYear = now.getFullYear();
     state.viewMonth = now.getMonth();
     state.inspectedDate = toISODate(now);
+    renderStats();
     renderCalendar();
     renderInspector();
   });
