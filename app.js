@@ -521,20 +521,29 @@ function getHolidayByDate(isoDate) {
   return state.holidays.find((h) => h.date === isoDate) || null;
 }
 
-function getUsedQuotaDays(userId) {
+function countWorkingDaysInYear(startIso, endIso, year) {
+  const yearStart = `${year}-01-01`;
+  const yearEnd = `${year}-12-31`;
+  const clampedStart = startIso > yearStart ? startIso : yearStart;
+  const clampedEnd = endIso < yearEnd ? endIso : yearEnd;
+  if (clampedEnd < clampedStart) return 0;
+  return countWorkingDays(clampedStart, clampedEnd);
+}
+
+function getUsedQuotaDays(userId, year = new Date().getFullYear()) {
   return state.leaves
     .filter((l) => l.userId === userId && l.status === 'approved' && l.type === 'Cuti Tahunan')
-    .reduce((sum, l) => sum + countWorkingDays(l.startDate, l.endDate), 0);
+    .reduce((sum, l) => sum + countWorkingDaysInYear(l.startDate, l.endDate, year), 0);
 }
 
-function getPendingQuotaDays(userId) {
+function getPendingQuotaDays(userId, year = new Date().getFullYear()) {
   return state.leaves
     .filter((l) => l.userId === userId && l.status === 'pending' && l.type === 'Cuti Tahunan')
-    .reduce((sum, l) => sum + countWorkingDays(l.startDate, l.endDate), 0);
+    .reduce((sum, l) => sum + countWorkingDaysInYear(l.startDate, l.endDate, year), 0);
 }
 
-function getRemainingAnnualQuota(userId) {
-  return Math.max(0, ANNUAL_QUOTA - getUsedQuotaDays(userId) - getPendingQuotaDays(userId));
+function getRemainingAnnualQuota(userId, year = new Date().getFullYear()) {
+  return Math.max(0, ANNUAL_QUOTA - getUsedQuotaDays(userId, year) - getPendingQuotaDays(userId, year));
 }
 
 function getOwnActiveLeaveOnDate(userId, isoDate) {
@@ -1167,7 +1176,7 @@ function setupAppListeners() {
     renderCalendar();
   });
 
-  document.getElementById('filter-status').addEventListener('change', (e) => {
+  document.getElementById('filter-status')?.addEventListener('change', (e) => {
     state.filterStatus = e.target.value;
     renderCalendar();
   });
@@ -1270,7 +1279,8 @@ function setupAppListeners() {
     }
 
     if (type === 'Cuti Tahunan') {
-      const remaining = getRemainingAnnualQuota(state.currentUser.id);
+      const targetYear = parseISODate(startDate).getFullYear();
+      const remaining = getRemainingAnnualQuota(state.currentUser.id, targetYear);
       if (remaining <= 0) {
         showInfoPopup(
           'Kuota Cuti Tahunan Habis',
