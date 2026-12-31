@@ -1099,19 +1099,64 @@ function renderApprovals() {
   });
 }
 
+function updateDecisionDurationSummary() {
+  const startVal = document.getElementById('decision-start-date').value;
+  const endVal = document.getElementById('decision-end-date').value;
+  const summaryEl = document.getElementById('decision-duration-summary');
+  const errorEl = document.getElementById('decision-error');
+  if (!summaryEl) return;
+
+  if (!startVal || !endVal || endVal < startVal) {
+    summaryEl.textContent = 'Pilih rentang tanggal yang valid.';
+    return;
+  }
+
+  const workDays = countWorkingDays(startVal, endVal);
+  const lv = state.leaves.find((l) => l.id === state.pendingDecision?.leaveId);
+  const requestedDays = lv ? countWorkingDays(lv.startDate, lv.endDate) : workDays;
+
+  if (workDays !== requestedDays) {
+    summaryEl.textContent = `Disetujui: ${workDays} hari kerja (dari pengajuan ${requestedDays} hari kerja)`;
+  } else {
+    summaryEl.textContent = `Disetujui: ${workDays} hari kerja`;
+  }
+  errorEl?.classList.add('hidden');
+}
+
 function openDecisionModal(leaveId, action) {
   const lv = state.leaves.find((l) => l.id === leaveId);
   if (!lv) return;
   const owner = getUserById(lv.userId);
+  const requestedDays = countWorkingDays(lv.startDate, lv.endDate);
 
   state.pendingDecision = { leaveId, action };
   document.getElementById('modal-title').textContent =
     action === 'approved' ? 'Setujui Pengajuan Cuti' : 'Tolak Pengajuan Cuti';
   document.getElementById('modal-body').innerHTML = `
-    <strong>${escapeHtml(owner.name)}</strong> mengajukan <strong>${escapeHtml(lv.type)}</strong><br>
+    <strong>${escapeHtml(owner.name)}</strong> mengajukan <strong>${escapeHtml(lv.type)}</strong> (${requestedDays} hari kerja)<br>
     Tanggal: ${formatReadableDate(lv.startDate)} — ${formatReadableDate(lv.endDate)}<br>
     Alasan: ${escapeHtml(lv.reason)}
   `;
+
+  const datesSection = document.getElementById('decision-dates-section');
+  const startInput = document.getElementById('decision-start-date');
+  const endInput = document.getElementById('decision-end-date');
+  const errorEl = document.getElementById('decision-error');
+  errorEl?.classList.add('hidden');
+
+  if (action === 'approved') {
+    datesSection.classList.remove('hidden');
+    startInput.required = true;
+    endInput.required = true;
+    startInput.value = lv.startDate;
+    endInput.value = lv.endDate;
+    updateDecisionDurationSummary();
+  } else {
+    datesSection.classList.add('hidden');
+    startInput.required = false;
+    endInput.required = false;
+  }
+
   document.getElementById('decision-note').value = '';
 
   const confirmBtn = document.getElementById('modal-confirm-btn');
@@ -1346,6 +1391,8 @@ function setupAppListeners() {
   });
 
   // Decision modal listeners
+  document.getElementById('decision-start-date').addEventListener('change', updateDecisionDurationSummary);
+  document.getElementById('decision-end-date').addEventListener('change', updateDecisionDurationSummary);
   document.getElementById('modal-close-btn').addEventListener('click', closeDecisionModal);
   document.getElementById('modal-cancel-btn').addEventListener('click', closeDecisionModal);
   document.getElementById('decision-form').addEventListener('submit', async (e) => {
@@ -1357,15 +1404,48 @@ function setupAppListeners() {
     const lv = state.leaves.find((l) => l.id === leaveId);
 
     if (lv) {
+      let approvedStart = lv.startDate;
+      let approvedEnd = lv.endDate;
+
+      if (action === 'approved') {
+        approvedStart = document.getElementById('decision-start-date').value;
+        approvedEnd = document.getElementById('decision-end-date').value;
+        const errorEl = document.getElementById('decision-error');
+
+        if (!approvedStart || !approvedEnd || approvedEnd < approvedStart) {
+          errorEl.textContent = 'Tanggal selesai harus sama atau setelah tanggal mulai.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+        if (countWorkingDays(approvedStart, approvedEnd) <= 0) {
+          errorEl.textContent = 'Rentang tanggal yang disetujui harus memiliki minimal 1 hari kerja.';
+          errorEl.classList.remove('hidden');
+          return;
+        }
+      }
+
       if (db) {
+        const updatePayload = {
+          status: action,
+          manager_note: note,
+          reviewed_by: state.currentUser.name,
+        };
+        if (action === 'approved') {
+          updatePayload.start_date = approvedStart;
+          updatePayload.end_date = approvedEnd;
+        }
         const { error } = await db
           .from('cutiku_leaves')
-          .update({ status: action, manager_note: note, reviewed_by: state.currentUser.name })
+          .update(updatePayload)
           .eq('id', leaveId);
         if (error) {
           showToast(`Gagal memperbarui Supabase: ${error.message}`, 'error');
           return;
         }
+      }
+      if (action === 'approved') {
+        lv.startDate = approvedStart;
+        lv.endDate = approvedEnd;
       }
       lv.status = action;
       lv.managerNote = note;

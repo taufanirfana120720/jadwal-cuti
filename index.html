@@ -494,7 +494,21 @@
       </div>
       <div id="modal-body" class="modal-body"></div>
       <form id="decision-form">
-        <div class="form-group">
+        <div id="decision-dates-section" class="hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="decision-start-date">Tanggal Mulai Disetujui</label>
+              <input type="date" id="decision-start-date" />
+            </div>
+            <div class="form-group">
+              <label for="decision-end-date">Tanggal Selesai Disetujui</label>
+              <input type="date" id="decision-end-date" />
+            </div>
+          </div>
+          <div id="decision-duration-summary" class="duration-summary" style="margin-top: 10px;"></div>
+          <p id="decision-error" class="form-error hidden" style="margin-top: 8px;"></p>
+        </div>
+        <div class="form-group" style="margin-top: 12px;">
           <label for="decision-note">Catatan Manager (opsional)</label>
           <textarea id="decision-note" rows="3"
             placeholder="Contoh: Disetujui, pastikan serah terima tugas ke Andi."></textarea>
